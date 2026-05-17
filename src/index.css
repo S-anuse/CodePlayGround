@@ -1,0 +1,259 @@
+/* src/index.css */
+/* ─────────────────────────────────────────────────────────────────────────────
+   Global stylesheet.
+
+   Tailwind CSS v4 is imported via a single @import directive.
+   Below it we declare CSS custom properties (design tokens) that are used
+   throughout the app, and a handful of global resets / utility classes that
+   would be verbose to express with Tailwind alone.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import "tailwindcss";
+
+/* ── Design Tokens ────────────────────────────────────────────────────────── */
+:root {
+  /* Background layers */
+  --color-bg-base: #0d0f17;       /* deepest background (body) */
+  --color-bg-surface: #13161f;    /* card / panel background  */
+  --color-bg-elevated: #1a1e2e;   /* slightly raised surfaces  */
+  --color-bg-hover: #212538;      /* hover / selected states   */
+
+  /* Accent – violet-blue gradient */
+  --color-accent-start: #7c3aed;  /* violet-600 */
+  --color-accent-end: #4f46e5;    /* indigo-600 */
+  --color-accent: #7c3aed;        /* single accent colour      */
+
+  /* Text colours */
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #475569;
+
+  /* Editor tab colours */
+  --color-tab-html: #f97316;      /* orange  */
+  --color-tab-css: #38bdf8;       /* sky     */
+  --color-tab-js: #facc15;        /* yellow  */
+
+  /* Status / console colours */
+  --color-log: #94a3b8;
+  --color-warn: #fbbf24;
+  --color-error: #f87171;
+  --color-info: #38bdf8;
+
+  /* Border */
+  --color-border: #2d3348;
+
+  /* Panels */
+  --editor-min-height: 300px;
+  --console-height: 180px;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #2d3348;
+  --scrollbar-track: transparent;
+}
+
+/* ── Global Reset / Base ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden; /* the app handles its own scrolling per-panel */
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom Scrollbar (Webkit) ───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4464;
+}
+
+/* ── Code / Editor textarea ──────────────────────────────────────────────── */
+.code-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  padding: 16px;
+  border: none;
+  outline: none;
+  tab-size: 2;
+  caret-color: var(--color-accent);
+}
+
+/* ── Gradient Accent Text ─────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-start),
+    var(--color-accent-end)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow on accent button ───────────────────────────────────────────────── */
+.btn-accent {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-start),
+    var(--color-accent-end)
+  );
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+.btn-accent:hover {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.45);
+  transform: translateY(-1px);
+}
+.btn-accent:active {
+  transform: translateY(0);
+}
+
+/* ── Icon button base ────────────────────────────────────────────────────── */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  color: var(--color-text-secondary);
+  border: none;
+  background: transparent;
+}
+.icon-btn:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+/* ── Panel / Glass card ──────────────────────────────────────────────────── */
+.panel {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── Tab bar ──────────────────────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 8px;
+  gap: 4px;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  color: var(--color-text-secondary);
+  transition: color 0.15s ease, background 0.15s ease;
+  border: none;
+  background: transparent;
+  user-select: none;
+}
+.tab:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-hover);
+}
+.tab.active {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+}
+/* Coloured bottom border for active tab */
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--tab-color, var(--color-accent));
+}
+
+/* ── Console message colours ─────────────────────────────────────────────── */
+.console-log   { color: var(--color-log);   }
+.console-warn  { color: var(--color-warn);  }
+.console-error { color: var(--color-error); }
+.console-info  { color: var(--color-info);  }
+
+/* ── Resize handle ───────────────────────────────────────────────────────── */
+.resize-handle {
+  width: 4px;
+  background: var(--color-border);
+  cursor: col-resize;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.resize-handle:hover,
+.resize-handle.dragging {
+  background: var(--color-accent);
+}
+
+/* ── Preview iframe ──────────────────────────────────────────────────────── */
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+}
+
+/* ── Fade-in animation for panels ────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.fade-in {
+  animation: fadeIn 0.25s ease both;
+}
+
+/* ── Pulse dot (live indicator) ──────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 1.8s ease-in-out infinite;
+}
